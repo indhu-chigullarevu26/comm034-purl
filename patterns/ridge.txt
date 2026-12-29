@@ -1,0 +1,5 @@
+Row 1: Knit every stitch.
+Row 2: Purl every stitch.
+Row 3: Knit every stitch.
+Row 3: Knit every stitch.
+Row 4: Bind off loosely.

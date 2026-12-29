@@ -1,0 +1,4 @@
+Row 1: Knit one stitch, then purl one. Repeat to the end.
+Row 2: Knit the purls and purl the knits.
+Row 3: Repeat the first row.
+Row 4: Repeat the second row.
