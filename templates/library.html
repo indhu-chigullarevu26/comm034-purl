@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block name %}Library{% endblock %}
+{% block body %}
+<div class="line intro2"><div><div class="kicker">Published patterns</div><h1>Library</h1></div>
+<button class="action" id="transfer">Transfer pending patterns</button></div>
+<p class="explain">The library reads published batches. {% if online %}Regular transfers run at 00:00, 08:00 and 16:00 UTC.{% else %}This local preview is separate from the shared site.{% endif %}</p>
+<p id="status" role="status" class="message"></p>
+<div class="metrics">
+{% for label,number in [('Distinct files',report.files),('Numbered rows',report.row_count),('Check numbering',report.review),('Words per sentence',report.average if report.average!=none else '—'),('16+ word sentences',report.extended)] %}
+<div><b>{{number}}</b><span>{{label}}</span></div>{% endfor %}
+</div>
+<section class="panel split library">
+ <div><h2>Sentence openings</h2>
+ {% if report.starters %}<p>{{report.sentences}} sentences · {{report.tokens}} words</p>
+ {% for s in report.starters %}<div class="hist"><b>{{s.term}}</b><progress value="{{s.frequency}}" max="{{report.starters[0].frequency}}"></progress><span>{{s.frequency}}</span></div>{% endfor %}
+ {% else %}<p>Transfer at least one checked pattern to see results.</p>{% endif %}
+ </div>
+ <div><h2>Transfer history</h2><p>Latest non-empty batches</p>
+ <table><thead><tr><th>Time in UTC</th><th>Trigger</th><th>Added</th></tr></thead><tbody>
+ {% for r in report.runs %}<tr><td>{{r.time[:10]}} {{r.time[11:19]}}</td><td>{{r.cause}}</td><td>{{r.added}}</td></tr>
+ {% else %}<tr><td colspan="3">No batches yet</td></tr>{% endfor %}
+ </tbody></table>
+ </div>
+</section>
+<div class="line end"><a href="/">← Check another pattern</a><a href="/statistics">View JSON ↗</a></div>
+{% endblock %}

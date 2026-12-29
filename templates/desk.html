@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block body %}
+<section id="input">
+ <div class="intro">
+   <div><div class="kicker">A knitting editor’s workbench</div>
+   <h1>Read between<br>the <em>rows.</em></h1>
+   <p>Spot skips in row numbers, compare repeated words and find instructions that run long.</p></div>
+   <img alt="A striped swatch, two wooden needles and a ball of coral yarn" src="/static/thread.svg">
+ </div>
+ <section class="panel split">
+   <div><h2>Pattern files</h2>
+     <label for="files" id="drop">
+       <svg height="30" width="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V26H28V20M16 20V4M9 11L16 4L23 11"/></svg>
+       <strong>Drop text files or <u>browse</u></strong>
+       <span>Up to 8 .txt files · 64 KiB each</span>
+       <input class="sr" id="files" type="file" accept=".txt,text/plain" multiple>
+     </label>
+     <div id="queue"></div>
+     <div class="line"><button class="link" id="sample">Try three patterns</button><button class="link" hidden id="clear">Clear files</button></div>
+   </div>
+   <div><h2>Readings</h2>
+     <label class="choice"><input type="checkbox" checked value="words">Frequent words <small>Top 50</small></label>
+     <label class="choice"><input type="checkbox" checked value="starts">Sentence openings <small>Top 30</small></label>
+     <label class="choice"><input type="checkbox" checked value="lengths">Sentence lengths <small>In words</small></label>
+     <button class="action" id="check">Check patterns <span>→</span></button>
+   </div>
+ </section>
+ <p class="message" id="error" role="alert"></p>
+</section>
+<section id="results" hidden>
+ <div class="line"><button id="back" class="link">← Edit files</button><button id="save" class="link">Save results ↓</button></div>
+ <div class="line intro2"><h1>Pattern notes</h1><p id="readout"></p></div>
+ <div id="overview" class="grid"></div>
+ <div id="tabs" class="tabs"></div>
+ <div id="details" class="grid"></div>
+ <p class="explain" id="hint"></p>
+ <div class="line"><button id="repeat" class="action">Check again</button><a href="/library">Open library →</a></div>
+ <p class="message" id="problem" role="alert"></p>
+</section>
+{% endblock %}
